@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Notas</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #0d1f0d 0%, #1a3a1a 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #fff;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: #1a2e1a;
+            border-radius: 20px;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #4ade80;
+            margin-bottom: 10px;
+        }
+        .info {
+            background: #243524;
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        .info span {
+            color: #4ade80;
+            font-weight: bold;
+        }
+        .section {
+            background: #243524;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 12px;
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .section-title {
+            color: #4ade80;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .badge-num {
+            background: #4ade80;
+            color: #1a2e1a;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .badge-media {
+            background: #166534;
+            color: #4ade80;
+            padding: 3px 10px;
+            border-radius: 10px;
+            font-size: 12px;
+        }
+        .input-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .input-wrapper label {
+            color: #86efac;
+            font-size: 11px;
+            display: block;
+            margin-bottom: 3px;
+        }
+        .input-wrapper input {
+            background: #2d3f2d;
+            border: 2px solid #3d5a3d;
+            border-radius: 6px;
+            padding: 10px;
+            color: #fff;
+            width: 100%;
+            text-align: center;
+            font-size: 16px;
+        }
+        .input-single {
+            grid-column: 1 / -1;
+        }
+        .btn {
+            width: 100%;
+            background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
+            border: none;
+            border-radius: 10px;
+            padding: 15px;
+            color: #1a2e1a;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .result-area {
+            background: #243524;
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 15px;
+            display: none;
+        }
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #3d5a3d;
+        }
+        .result-row:last-child {
+            border-bottom: none;
+        }
+        .result-row .label {
+            color: #86efac;
+        }
+        .result-row .value {
+            color: #4ade80;
+            font-weight: bold;
+        }
+        .current-score {
+            background: #2d3f2d;
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+            margin-top: 10px;
+        }
+        .current-score .label {
+            color: #86efac;
+            font-size: 12px;
+        }
+        .current-score .value {
+            color: #4ade80;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .need-score {
+            background: #854d0e;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            margin-top: 10px;
+        }
+        .need-score .label {
+            color: #fff;
+            font-size: 12px;
+        }
+        .need-score .value {
+            color: #fff;
+            font-size: 24px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧮 Calculadora</h1>
+        
+        <div class="info">
+            <span>Meta: 70%</span>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <div class="section-title">
+                    <span class="badge-num">1</span>
+                    Parcial 1 (35%)
+                </div>
+                <span class="badge-media" id="media1">Média: 0.0</span>
+            </div>
+            <div class="input-group">
+                <div class="input-wrapper">
+                    <label>Teórica (60%)</label>
+                    <input type="number" id="teorica1" oninput="calcMedia1()">
+                </div>
+                <div class="input-wrapper">
+                    <label>Prática (40%)</label>
+                    <input type="number" id="pratica1" oninput="calcMedia1()">
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <div class="section-title">
+                    <span class="badge-num">2</span>
+                    Parcial 2 (35%)
+                </div>
+                <span class="badge-media" id="media2">Média: 0.0</span>
+            </div>
+            <div class="input-group">
+                <div class="input-wrapper">
+                    <label>Teórica (60%)</label>
+                    <input type="number" id="teorica2" oninput="calcMedia2()">
+                </div>
+                <div class="input-wrapper">
+                    <label>Prática (40%)</label>
+                    <input type="number" id="pratica2" oninput="calcMedia2()">
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <div class="section-title">
+                    <span class="badge-num">3</span>
+                    Trabalho (10%)
+                </div>
+            </div>
+            <div class="input-group">
+                <div class="input-wrapper input-single">
+                    <label>Nota do trabalho</label>
+                    <input type="number" id="trabalho">
+                </div>
+            </div>
+        </div>
+
+        <button class="btn" onclick="calcularNota()">QUANTO PRECISO TIRAR?</button>
+
+        <div class="result-area" id="resultArea">
+            <div class="result-row">
+                <span class="label">Parcial 1</span>
+                <span class="value" id="resParcial1">0.00</span>
+            </div>
+            <div class="result-row">
+                <span class="label">Parcial 2</span>
+                <span class="value" id="resParcial2">0.00</span>
+            </div>
+            <div class="result-row">
+                <span class="label">Trabalho</span>
+                <span class="value" id="resTrabalho">0.00</span>
+            </div>
+
+            <div class="current-score">
+                <div class="label">Nota atual (%)</div>
+                <div class="value" id="notaAtual">0.00</div>
+            </div>
+
+            <div class="need-score" id="needScore">
+                <div class="label">Precisa na Final (%)</div>
+                <div class="value" id="notaPrecisa">-</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function calcMedia1() {
+            var teorica = parseFloat(document.getElementById('teorica1').value) || 0;
+            var pratica = parseFloat(document.getElementById('pratica1').value) || 0;
+            var media = (teorica * 0.6) + (pratica * 0.4);
+            document.getElementById('media1').textContent = 'Média: ' + media.toFixed(1);
+        }
+
+        function calcMedia2() {
+            var teorica = parseFloat(document.getElementById('teorica2').value) || 0;
+            var pratica = parseFloat(document.getElementById('pratica2').value) || 0;
+            var media = (teorica * 0.6) + (pratica * 0.4);
+            document.getElementById('media2').textContent = 'Média: ' + media.toFixed(1);
+        }
+
+        function calcularNota() {
+            var t1 = parseFloat(document.getElementById('teorica1').value) || 0;
+            var p1 = parseFloat(document.getElementById('pratica1').value) || 0;
+            var t2 = parseFloat(document.getElementById('teorica2').value) || 0;
+            var p2 = parseFloat(document.getElementById('pratica2').value) || 0;
+            var trab = parseFloat(document.getElementById('trabalho').value) || 0;
+
+            var m1 = (t1 * 0.6) + (p1 * 0.4);
+            var m2 = (t2 * 0.6) + (p2 * 0.4);
+
+            var peso1 = m1 * 0.35;
+            var peso2 = m2 * 0.35;
+            var pesoTrab = trab * 0.10;
+
+            var notaTotal = peso1 + peso2 + pesoTrab;
+
+            var falta = 70 - notaTotal;
+
+            document.getElementById('resParcial1').textContent = peso1.toFixed(2);
+            document.getElementById('resParcial2').textContent = peso2.toFixed(2);
+            document.getElementById('resTrabalho').textContent = pesoTrab.toFixed(2);
+            document.getElementById('notaAtual').textContent = notaTotal.toFixed(2);
+
+            var precisa = document.getElementById('notaPrecisa');
+
+            if (falta <= 0) {
+                precisa.textContent = '0';
+            } else if (falta <= 20) {
+                precisa.textContent = falta.toFixed(0);
+            } else {
+                precisa.textContent = 'IMP';
+            }
+
+            document.getElementById('resultArea').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
